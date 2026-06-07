@@ -1,0 +1,220 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="frdmn947-gnssdo" target="8" version="2">
+  <configuration Name="Debug" hidden="Yes" />
+  <configuration Name="Flash" hidden="Yes" />
+  <configuration Name="Flash Debug" inherited_configurations="Debug;Flash" />
+  <configuration
+    Name="Flash Release"
+    inherited_configurations="Flash;Release" />
+  <configuration Name="Release" hidden="Yes" />
+  <configuration Name="TCM" hidden="Yes" />
+  <configuration Name="TCM Debug" inherited_configurations="TCM;Debug" />
+  <configuration Name="TCM Release" inherited_configurations="TCM;Release" />
+  <project Name="frdmn947-gnssdo">
+    <configuration
+      CMSIS_CORE="Yes"
+      Name="Common"
+      WARNING_LEVEL="4 (All)"
+      arm_architecture="v8M_Mainline"
+      arm_compiler_variant="gcc"
+      arm_core_type="Cortex-M33"
+      arm_endian="Little"
+      arm_fp_abi="Hard"
+      arm_fpu_type="FPv5-SP-D16"
+      arm_linker_heap_size="16"
+      arm_linker_process_stack_size="1024"
+      arm_linker_stack_size="1024"
+      arm_supply_absolute_file_path="No"
+      arm_target_device_name="MCXN947_M33_0"
+      arm_target_interface_type="SWD"
+      arm_unaligned_access="No"
+      build_intermediate_directory="$(Configuration)"
+      build_output_directory="$(Configuration)"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="CPU_MCXN947;CPU_MCXN947VDF_cm33_core0;INITIALIZE_STACK;USE_BOARD_FRDMN947;RTOS_TCTS;FSL_SDK_ENABLE_DRIVER_CACHE_CONTROL=1;SD_ENABLED;ENET_PTP1588FEATURE_REQUIRED"
+      c_user_include_directories="../incprj;../library/tcts/inc;../library/tal_frdmn947/board/frdmn947/inc;../library/tal_frdmn947/core/inc;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/cmsis/core;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/cmsis/device;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/periph;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/romapi/flash;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/silicon_id;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/gpio;../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/phy;../library/tal_frdmn947/cpu/nxp/mcxnx4x/inc;../library/lwip/src/include;../library/lwip/src/include/ipv4;../library/lwip_port/dev;../library/lwip_port/os;../library/ipapi/inc;../gnss_sync;../inc"
+      debug_register_definition_file="$(ProjectDir)/MCXN947_cm33_core0_registers.xml"
+      debug_stack_pointer_start="__stack_end__"
+      debug_start_from_entry_point_symbol="Yes"
+      debug_target_connection="J-Link"
+      gcc_enable_all_warnings="Yes"
+      gcc_entry_point="Reset_Handler"
+      gcc_main_return_type="Yes"
+      gcc_main_warning="Yes"
+      gcc_strict_prototypes_warning="Yes"
+      gcc_uninitialized_variables_warning="Yes"
+      gcc_unused_variable_warning="Yes"
+      linker_memory_map_file="$(ProjectDir)/MCXN947_MemoryMap.xml"
+      linker_printf_fmt_level="long"
+      linker_printf_fp_enabled="Float"
+      linker_printf_width_precision_supported="Yes"
+      linker_scanf_character_group_matching_enabled="Yes"
+      linker_scanf_fmt_level="int"
+      linker_scanf_fp_enabled="Yes"
+      project_directory=""
+      project_type="Executable"
+      target_reset_script="Reset();"
+      target_script_file="$(ProjectDir)/MCXN947_Target.js"
+      target_trace_initialize_script="EnableTrace(&quot;$(TraceInterfaceType)&quot;)" />
+    <configuration Name="Debug" c_preprocessor_definitions="__DEBUG__" />
+    <configuration
+      Name="Flash"
+      c_preprocessor_definitions="__FLASH__;__VECTORS_IN_RAM"
+      linker_section_placement_file="$(ProjectDir)/placement_flash.xml"
+      linker_section_placements_segments="" />
+    <configuration
+      Name="Release"
+      arm_fp_abi="SoftFP"
+      c_preprocessor_definitions="__RELEASE__"
+      gcc_optimization_level="Level 2 for speed" />
+    <configuration
+      Name="TCM"
+      c_preprocessor_definitions="__TCM__;__VTOR_CONFIG"
+      linker_section_placement_file="$(ProjectDir)/placement_tcm.xml" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="gnss_sync">
+        <file file_name="../gnss_sync/gnss_data.c" />
+        <file file_name="../gnss_sync/gnss_sync.c" />
+        <file file_name="../gnss_sync/pi_ctrl.c" />
+      </folder>
+      <folder Name="library">
+        <folder Name="ipapi">
+          <file file_name="../library/ipapi/src/ip_dhcp.c" />
+          <file file_name="../library/ipapi/src/ipstack.c" />
+        </folder>
+        <folder Name="lwip">
+          <folder Name="api">
+            <file file_name="../library/lwip/src/api/api_lib.c" />
+            <file file_name="../library/lwip/src/api/api_msg.c" />
+            <file file_name="../library/lwip/src/api/err.c" />
+            <file file_name="../library/lwip/src/api/netbuf.c" />
+            <file file_name="../library/lwip/src/api/netdb.c" />
+            <file file_name="../library/lwip/src/api/netifapi.c" />
+            <file file_name="../library/lwip/src/api/sockets.c" />
+            <file file_name="../library/lwip/src/api/tcpip.c" />
+          </folder>
+          <folder Name="core">
+            <folder Name="ipv4">
+              <file file_name="../library/lwip/src/core/ipv4/acd.c" />
+              <file file_name="../library/lwip/src/core/ipv4/autoip.c" />
+              <file file_name="../library/lwip/src/core/ipv4/dhcp.c" />
+              <file file_name="../library/lwip/src/core/ipv4/etharp.c" />
+              <file file_name="../library/lwip/src/core/ipv4/icmp.c" />
+              <file file_name="../library/lwip/src/core/ipv4/igmp.c" />
+              <file file_name="../library/lwip/src/core/ipv4/ip4.c" />
+              <file file_name="../library/lwip/src/core/ipv4/ip4_addr.c" />
+              <file file_name="../library/lwip/src/core/ipv4/ip4_frag.c" />
+            </folder>
+            <folder Name="ipv6">
+              <file file_name="../library/lwip/src/core/ipv6/dhcp6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/ethip6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/icmp6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/inet6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/ip6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/ip6_addr.c" />
+              <file file_name="../library/lwip/src/core/ipv6/ip6_frag.c" />
+              <file file_name="../library/lwip/src/core/ipv6/mld6.c" />
+              <file file_name="../library/lwip/src/core/ipv6/nd6.c" />
+            </folder>
+            <file file_name="../library/lwip/src/core/def.c" />
+            <file file_name="../library/lwip/src/core/dns.c" />
+            <file file_name="../library/lwip/src/core/inet_chksum.c" />
+            <file file_name="../library/lwip/src/core/init.c" />
+            <file file_name="../library/lwip/src/core/ip.c" />
+            <file file_name="../library/lwip/src/core/mem.c" />
+            <file file_name="../library/lwip/src/core/memp.c" />
+            <file file_name="../library/lwip/src/core/netif.c" />
+            <file file_name="../library/lwip/src/core/pbuf.c" />
+            <file file_name="../library/lwip/src/core/stats.c" />
+            <file file_name="../library/lwip/src/core/tcp.c" />
+            <file file_name="../library/lwip/src/core/tcp_in.c" />
+            <file file_name="../library/lwip/src/core/tcp_out.c" />
+            <file file_name="../library/lwip/src/core/timeouts.c" />
+            <file file_name="../library/lwip/src/core/udp.c" />
+          </folder>
+          <folder Name="netif">
+            <file file_name="../library/lwip/src/netif/ethernet.c" />
+          </folder>
+        </folder>
+        <folder Name="lwip_port">
+          <folder Name="dev">
+            <file file_name="../library/lwip_port/dev/ethernetif.c" />
+          </folder>
+          <folder Name="os">
+            <file file_name="../library/lwip_port/os/sys_arch_tcts.c" />
+          </folder>
+        </folder>
+        <folder Name="tal">
+          <folder Name="board">
+            <file file_name="../library/tal_frdmn947/board/frdmn947/src/clock_config.c" />
+            <file file_name="../library/tal_frdmn947/board/frdmn947/src/eth_config.c" />
+            <file file_name="../library/tal_frdmn947/board/frdmn947/src/talboard.c" />
+            <file file_name="../library/tal_frdmn947/board/frdmn947/src/talgpio.c" />
+            <file file_name="../library/tal_frdmn947/board/frdmn947/src/talled.c" />
+          </folder>
+          <folder Name="core">
+            <file file_name="../library/tal_frdmn947/core/src/tal.c" />
+            <file file_name="../library/tal_frdmn947/core/src/talcom.c" />
+            <file file_name="../library/tal_frdmn947/core/src/taldebug.c" />
+            <file file_name="../library/tal_frdmn947/core/src/talmem.c" />
+            <file file_name="../library/tal_frdmn947/core/src/talmisc.c" />
+          </folder>
+          <folder Name="cpu">
+            <folder Name="sdk">
+              <folder Name="cmsis">
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/cmsis/device/system_MCXN947_cm33_core0.c">
+                  <configuration
+                    Name="Common"
+                    default_code_section=".init"
+                    default_const_section=".init_rodata" />
+                </file>
+              </folder>
+              <folder Name="components">
+                <folder Name="phy">
+                  <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/phy/device/phylan8741/fsl_phylan8741.c" />
+                </folder>
+                <folder Name="silicon_id">
+                  <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/silicon_id/fsl_silicon_id.c" />
+                  <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/components/silicon_id/socs/mcxn/fsl_silicon_id_soc.c" />
+                </folder>
+              </folder>
+              <folder Name="drivers">
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_cache.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_clock.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_common_arm.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_ctimer.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_enet.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/romapi/flash/src/fsl_flash.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_gpio.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_inputmux.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_lpflexcomm.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_lpuart.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_reset.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_spc.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_usdhc.c" />
+                <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/sdk/drivers/fsl_wwdt.c" />
+              </folder>
+            </folder>
+            <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/src/talcpu.c" />
+            <file file_name="../library/tal_frdmn947/cpu/nxp/mcxnx4x/src/talcpu_com.c" />
+          </folder>
+        </folder>
+        <folder Name="tcts">
+          <file file_name="../library/tcts/src/tcts.c" />
+        </folder>
+      </folder>
+      <folder Name="src">
+        <file file_name="../src/iperf.c" />
+        <file file_name="../src/main.c" />
+        <file file_name="../src/terminal.c" />
+        <file file_name="../src/xmempool.c" />
+      </folder>
+    </folder>
+    <folder Name="System Files">
+      <file file_name="MCXN947_Startup.s" />
+      <file file_name="MCXN947_Vectors.s" />
+      <file file_name="thumb_crt0.s" />
+    </folder>
+  </project>
+</solution>

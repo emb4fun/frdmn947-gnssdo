@@ -1,0 +1,2 @@
+
+SEGGER Embedded Studio v8.28 was used.
