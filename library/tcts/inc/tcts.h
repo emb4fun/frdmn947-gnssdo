@@ -72,6 +72,17 @@
 *  25.02.2021  mifi  Change version to v0.21.0.
 *                    Added OS_TaskWakeup and OS_TaskIsSleeping.
 *  16.05.2021  mifi  Change version to v0.22.0.
+*  08.06.2026  mifi  Fix OS_MutexSignal handoff to waiting task.
+*                    Version was changed to v0.23.0 in the past because
+*                    of the new Message queue functionality:
+*                    - OS_MQCreate
+*                    - OS_MQPost
+*                    - OS_MQPostFromInt
+*                    - OS_MQWait
+*                    - OS_MQGroupCreate
+*                    - OS_MQGroupJoin
+*                    - OS_MQGroupLeave
+*                    - OS_MQGroupWait
 **************************************************************************/
 #if !defined(__TCTS_H__)
 #define __TCTS_H__

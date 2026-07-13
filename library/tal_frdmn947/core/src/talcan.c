@@ -634,7 +634,7 @@ TAL_RESULT tal_CANMsgGet (TAL_CAN_DCB *pDCB, TAL_CAN_OBJECT *pCANObject)
          
          OS_RES_FREE(&pDCB->Sema);
          
-         if ((TAL_OK == Error) || (TAL_ERR_COM_OVERFLOW == Error))
+         if ((TAL_OK == Error) || (TAL_ERR_CAN_OVERFLOW == Error))
          {
             /* Data was available, RxRdySema must be decrease */
             OS_SemaWait(&pDCB->RxRdySema, 1);
@@ -676,7 +676,7 @@ TAL_RESULT tal_CANMsgGetWait (TAL_CAN_DCB *pDCB, TAL_CAN_OBJECT *pCANObject, uin
          
          /* Check if data is available */         
          Error = GetRxObject(pDCB, pCANObject);
-         if ((TAL_OK == Error) || (TAL_ERR_COM_OVERFLOW == Error))
+         if ((TAL_OK == Error) || (TAL_ERR_CAN_OVERFLOW == Error))
          {
             /* Data was available, RxRdySema must be decrease */
             OS_SemaWait(&pDCB->RxRdySema, 1);

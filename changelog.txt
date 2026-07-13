@@ -2,12 +2,16 @@
 * Project: frdmn947-gnssdo
 * Name   : "A "Cookie-GNSSDO" based on a MCXN947 cpu with a NEO-M8N modul"
 * Target : NXP FRDM-MCXN947
-* Version: 20260607
+* Version: 20260713
 ***************************************************************************
 * Tools  : SEGGER Embedded Studio v8.28
 ***************************************************************************
 * URL    : https://emb4fun.de/projects/gnssdo/index.html
 ***************************************************************************
+
+= Version 0.11, 13.07.2026
+   * Many thanks to Oliver Olligs from SEGGER for solving the "PingPong" problem.
+   * And a few more small changes to the basic structure on my part.
 
 = Version 0.10, 07.06.2026
    * First version for GitHub.

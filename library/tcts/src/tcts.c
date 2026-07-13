@@ -77,6 +77,17 @@
 *  25.02.2021  mifi  Change version to v0.21.0.
 *                    Added OS_TaskWakeup and OS_TaskIsSleeping.
 *  16.05.2021  mifi  Change version to v0.22.0.
+*  08.06.2026  mifi  Fix OS_MutexSignal handoff to waiting task.
+*                    Version was changed to v0.23.0 in the past because
+*                    of the new Message queue functionality:
+*                    - OS_MQCreate
+*                    - OS_MQPost
+*                    - OS_MQPostFromInt
+*                    - OS_MQWait
+*                    - OS_MQGroupCreate
+*                    - OS_MQGroupJoin
+*                    - OS_MQGroupLeave
+*                    - OS_MQGroupWait
 **************************************************************************/
 #define __TCTS_C__
 
@@ -439,11 +450,9 @@ static __inline__ OS_TCB *TCBFifoRemove (os_tcb_fifo_t *pFifo)
       pFifo->pOut->pNext = NULL;    /* Remove the link from the new last element to the next one */
    }
 
-#if 1 /* TODO: Is this realy needed ? */
    /* Clear fifo pointer */
    pTask->pPrev = NULL;
    pTask->pNext = NULL;
-#endif
 
    return(pTask);
 } /* TCBFifoRemove */
@@ -1735,7 +1744,7 @@ void OS_TaskSetStateNotInUsed (OS_TCB *pTCB)
 } /* OS_TaskSetNotInUsed */
 
 /*************************************************************************/
-/*  tal_MEMInit                                                          */
+/*  OS_TimerUserCallback                                                 */
 /*                                                                       */
 /*  In    : none                                                         */
 /*  Out   : none                                                         */
@@ -2549,26 +2558,28 @@ static __inline__ int _OSMutexSignalFromInt (OS_MUTEX *pMutex)
 
       if (0 == pMutex->nCounter)
       {
-         pMutex->Owner = NULL;
-
          /* Fifo not empty, remove task from the mutex fifo */
          pTask = TCBFifoRemove(&pMutex->Fifo);
 
-         /* Remove semaphore info */
+         /* Remove mutex info */
          pTask->pMutexWait = NULL;
 
          /* Removed the task from the WaitList too. */
          WaitListRemove(pTask);
          pTask->dTimeoutTicks = 0;
 
-         /* Return code for OSSemaWait */
+         /* Return code for OS_MutexWait */
          pTask->nReturnCode = OS_RC_OK;
 
-         /* Make the task which is waiting on the semaphore ready to run */
-         AddTaskToReadyList(pTask);
-      }
+         /* Hand the mutex over to the waiting task */
+         pMutex->Owner    = pTask;
+         pMutex->nCounter = 1;
 
-      rc = 1;
+         /* Make the task which is waiting on the mutex ready to run */
+         AddTaskToReadyList(pTask);
+
+         rc = 1;
+      }
    }
    else
    {

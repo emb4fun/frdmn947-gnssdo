@@ -116,16 +116,14 @@
 #define LOCK_THRESHOLD_LOST_CNT  3
 
 /*
- * Start with the controller if the offset is less than OFFSET_LIMIT_START_NS
+ * Start with the control loop if the offset is less than OFFSET_LIMIT_START_NS
  */
 #define OFFSET_LIMIT_START_NS    1000
 
 /*
- * ClockStep + ResetData when |offset| exceeds this (startup, bad capture, re-acquire).
- * Do not lower toward ~1 ms: a step every PPS on about +-1 ms TE causes sign ping-pong.
- * Smaller static path delay (typ. < 2 ms) is left to the frequency PI control loop.
+ * If the offset exceeds this value, a "clock step" is performed.
  */
-#define OFFSET_STEP_THRESHOLD_NS 2000000  /* 2 ms */
+#define OFFSET_STEP_THRESHOLD_NS 20000  /* 20us */
 
 /*
  * Servo / lock state machine (HOLDOVER reserved for future use).
@@ -239,32 +237,6 @@ struct sockaddr_in servaddr;
 /*=======================================================================*/
 /*  Definition of all local Procedures                                   */
 /*=======================================================================*/
-
-/*************************************************************************/
-/*  CapDiffTicks                                                         */
-/*                                                                       */
-/*  GNSS capture minus PHC capture with 32-bit counter wrap folded to    */
-/*  +/- half a second.                                                   */
-/*                                                                       */
-/*  In    : gps_cap, pps_cap                                             */
-/*  Out   : none                                                         */
-/*  Return: signed tick difference                                       */
-/*************************************************************************/
-static int32_t CapDiffTicks (uint32_t gps_cap, uint32_t pps_cap)
-{
-   int32_t diff = (int32_t)(gps_cap - pps_cap);
-
-   if (diff > (int32_t)(CTIMER_TICKS_PER_SEC / 2U))
-   {
-      diff -= (int32_t)CTIMER_TICKS_PER_SEC;
-   }
-   else if (diff < -(int32_t)(CTIMER_TICKS_PER_SEC / 2U))
-   {
-      diff += (int32_t)CTIMER_TICKS_PER_SEC;
-   }
-
-   return(diff);
-} /* CapDiffTicks */
 
 /*************************************************************************/
 /*  Timer0_IRQHandler                                                    */
@@ -969,7 +941,7 @@ static void ProcessSyncPPS (void)
    /* 
     * 1. Raw time difference in CTIMER ticks (GNSS capture - PHC capture).
     */
-   diff_ticks = CapDiffTicks(cap_gps, cap_pps);
+   diff_ticks = (cap_gps - cap_pps);
 
    /* 
     * 2. Scale ticks to ns (CTIMER frequency must match TicksToNanoseconds).
@@ -1002,7 +974,7 @@ static void ProcessSyncPPS (void)
 
    if (labs(offset) > OFFSET_STEP_THRESHOLD_NS)
    {
-      ClockStep(offset);
+      ClockStep(offset/2);
       pi_ctrl_reset(&pi);
       ResetData();
       ClearOff10Buffer();
